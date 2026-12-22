@@ -5,7 +5,7 @@ import { CodeXml, Briefcase, Mail, ChevronRight } from "lucide-react";
 import { useEffect, useState } from "react";
 import FloatingCode from "./animations/FloatingCode";
 import Marquee from "./animations/Marquee";
-import RevealText from "./animations/RevealText";
+import AnimatedName from "./animations/AnimatedName";
 import CircularText from "./animations/CircularText";
 
 const roles = [
@@ -120,13 +120,7 @@ export default function Hero() {
           </span>
         </motion.div>
 
-        <RevealText
-          as="h1"
-          trigger="mount"
-          text="Abdul Rehman"
-          className="mb-6 text-4xl font-black tracking-tight text-foreground sm:text-5xl md:text-7xl lg:text-8xl"
-          wordClassName="neon-text-cyan transition-colors duration-300 hover:text-white"
-        />
+        <AnimatedName className="mb-6 text-4xl font-black tracking-tight text-foreground neon-text-cyan sm:text-5xl md:text-7xl lg:text-8xl" />
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}
