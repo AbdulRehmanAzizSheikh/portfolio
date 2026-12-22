@@ -9,15 +9,13 @@ const CURTAIN: [number, number, number, number] = [0.76, 0, 0.24, 1];
 
 /**
  * Applotech-style loading screen: rotating tick rings around a monogram,
- * a counting percentage and a curtain exit. Plays once per browser session.
+ * a counting percentage and a curtain exit. Plays on every full page load.
  */
 export default function Preloader() {
   const [visible, setVisible] = useState(false);
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    if (sessionStorage.getItem("preloader-seen")) return;
-
     const show = requestAnimationFrame(() => setVisible(true));
     const duration = 2000;
     const start = performance.now();
@@ -30,7 +28,6 @@ export default function Preloader() {
       if (p < 1) {
         raf = requestAnimationFrame(tick);
       } else {
-        sessionStorage.setItem("preloader-seen", "1");
         timeout = window.setTimeout(() => setVisible(false), 200);
       }
     };

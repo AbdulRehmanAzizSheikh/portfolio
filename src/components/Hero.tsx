@@ -125,16 +125,9 @@ export default function Hero() {
           transition={{ duration: 0.5, delay: 0.2 }}
           className="mb-8 flex min-h-[4rem] items-center justify-center md:h-20"
         >
-          <h2 className="flex flex-wrap items-center justify-center gap-x-3 text-xl font-bold text-text-secondary sm:text-2xl md:text-4xl">
+          <h2 className="flex flex-wrap items-center justify-center gap-x-2 text-xl font-bold text-text-secondary sm:text-2xl md:text-4xl">
             <span>I am a</span>
-            <span className="relative inline-grid h-[1.7em] items-center overflow-hidden">
-              {/* Invisible sizer keeps the widest role's width so the line never jumps */}
-              <span
-                aria-hidden="true"
-                className="invisible col-start-1 row-start-1 whitespace-nowrap"
-              >
-                Full Stack Developer
-              </span>
+            <span className="relative z-20 inline-flex h-[1.7em] items-center">
               <AnimatePresence mode="wait" custom={direction} initial={false}>
                 <motion.span
                   key={roles[roleIndex]}
@@ -143,7 +136,7 @@ export default function Hero() {
                   initial="enter"
                   animate="center"
                   exit="exit"
-                  className="col-start-1 row-start-1 inline-block whitespace-nowrap bg-gradient-to-r from-neon-cyan to-neon-purple bg-clip-text text-transparent"
+                  className="relative z-20 inline-block whitespace-nowrap bg-gradient-to-r from-neon-cyan to-neon-purple bg-clip-text text-transparent will-change-transform"
                 >
                   {roles[roleIndex]}
                 </motion.span>
