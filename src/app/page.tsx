@@ -36,7 +36,13 @@ export default function Home() {
             className="mx-6 flex items-center gap-6 text-4xl font-black uppercase tracking-tight md:text-6xl"
           >
             <span className={i % 2 === 0 ? "neon-text-cyan" : "text-stroke"}>{item}</span>
-            <span className="text-2xl text-neon-purple/50">✦</span>
+            <img
+              src="/logo.png"
+              alt=""
+              width={40}
+              height={40}
+              className="h-8 w-8 object-contain opacity-70 md:h-10 md:w-10"
+            />
           </span>
         ))}
       </Marquee>

@@ -96,7 +96,16 @@ export default function Hero() {
           className="absolute inset-0"
           text="AVAILABLE FOR FREELANCE • OPEN TO WORK • "
         />
-        <span className="h-2 w-2 rounded-full bg-neon-cyan shadow-[0_0_10px_#00ffff]" />
+        <span className="relative flex h-10 w-10 items-center justify-center rounded-full bg-[#0a0a0a]/60 backdrop-blur-sm">
+          <span className="absolute inset-0 rounded-full bg-neon-cyan/20 blur-md" />
+          <img
+            src="/logo.png"
+            alt=""
+            width={32}
+            height={32}
+            className="relative h-7 w-7 object-contain"
+          />
+        </span>
       </div>
 
       <div className="relative z-10 mx-auto flex max-w-7xl flex-col items-center px-4 pb-20 pt-6 text-center sm:px-6 lg:px-8">

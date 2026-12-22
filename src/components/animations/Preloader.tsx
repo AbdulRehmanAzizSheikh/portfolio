@@ -91,12 +91,17 @@ export default function Preloader() {
                 ))}
               </div>
 
-              {/* Monogram */}
-              <div className="relative text-center">
-                <span className="block bg-gradient-to-br from-neon-cyan via-white to-neon-purple bg-clip-text text-4xl font-black tracking-tight text-transparent">
-                  AR
-                </span>
-                <span className="mt-1 block font-mono text-[9px] uppercase tracking-[0.45em] text-white/40">
+              {/* Logo */}
+              <div className="relative flex flex-col items-center">
+                <div className="absolute top-2 h-20 w-20 rounded-full bg-neon-cyan/25 blur-2xl" />
+                <img
+                  src="/logo.png"
+                  alt="Abdul Rehman logo"
+                  width={88}
+                  height={88}
+                  className="relative h-16 w-16 object-contain drop-shadow-[0_0_18px_rgba(0,255,255,0.45)] sm:h-20 sm:w-20"
+                />
+                <span className="mt-2 block font-mono text-[9px] uppercase tracking-[0.45em] text-white/40">
                   Portfolio
                 </span>
               </div>
