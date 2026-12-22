@@ -63,6 +63,18 @@ export default function Projects() {
       badge: "3D",
     },
     {
+      title: "AgileStyle",
+      isLogoTitle: true,
+      description:
+        "Workspace, teams & ticketing SaaS with lead/sub-lead hierarchy, fully customizable ticket workflows, role-based permissions, single-assignee rule, comments, attachments, email notifications and Google OAuth login.",
+      tech: ["Next.js 16", "TypeScript", "Neon Postgres", "Prisma", "Tailwind CSS", "JWT"],
+      github: "https://github.com/AbdulRehmanAzizSheikh/agilestyle",
+      live: "https://agilestyle.vercel.app",
+      color: "green",
+      category: "SaaS",
+      badge: "SaaS",
+    },
+    {
       title: "PostHub",
       isLogoTitle: true,
       description:
