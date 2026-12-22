@@ -5,15 +5,7 @@ import {
   Code,
   Bot,
   GitBranch,
-  Database,
-  Cloud,
-  Zap,
-  Globe,
-  Shield,
-  Smartphone,
   Layers,
-  Terminal,
-  Rocket,
   ShoppingCart,
 } from "lucide-react";
 import ServicesBackground3D from "./ServicesBackground3D";
@@ -363,7 +355,7 @@ export default function Services() {
             Ready to <span className="neon-text-cyan">Build Together</span>?
           </h3>
           <p className="text-text-secondary max-w-xl mx-auto mb-8">
-            Let's discuss your project — no pressure, just a conversation about what's possible.
+            Let&apos;s discuss your project — no pressure, just a conversation about what&apos;s possible.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a

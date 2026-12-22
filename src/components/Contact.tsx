@@ -1,10 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import { Mail, Phone, Send } from "lucide-react";
 
 const initialFormState = {
   name: "",
@@ -118,24 +117,22 @@ export default function Contact() {
             className="glassmorphism p-8 rounded-3xl border border-white/10 shadow-[0_0_30px_rgba(0,255,255,0.08)]"
           >
             <div className="grid gap-4 lg:grid-cols-3">
-              <div className="rounded-3xl bg-[#070707]/80 p-6 text-center lg:text-left">
-                <p className="text-sm uppercase tracking-[0.25em] text-text-secondary mb-2">
-                  Email
-                </p>
-                <p className="text-foreground font-semibold">mail@abdulrehman.sbs</p>
-              </div>
-              <div className="rounded-3xl bg-[#070707]/80 p-6 text-center lg:text-left">
-                <p className="text-sm uppercase tracking-[0.25em] text-text-secondary mb-2">
-                  Gmail
-                </p>
-                <p className="text-foreground font-semibold">coderabdulrehman@gmail.com</p>
-              </div>
-              <div className="rounded-3xl bg-[#070707]/80 p-6 text-center lg:text-left">
-                <p className="text-sm uppercase tracking-[0.25em] text-text-secondary mb-2">
-                  Phone
-                </p>
-                <p className="text-foreground font-semibold">+92 318 1272010</p>
-              </div>
+              {[
+                { label: "Email", value: "mail@abdulrehman.sbs" },
+                { label: "Gmail", value: "coderabdulrehman@gmail.com" },
+                { label: "Phone", value: "+92 318 1272010" },
+              ].map((item) => (
+                <motion.div
+                  key={item.label}
+                  whileHover={{ y: -4 }}
+                  className="rounded-3xl bg-[#070707]/80 p-6 text-center transition-colors duration-300 hover:bg-[#0b0b0b] lg:text-left"
+                >
+                  <p className="text-sm uppercase tracking-[0.25em] text-text-secondary mb-2">
+                    {item.label}
+                  </p>
+                  <p className="text-foreground font-semibold">{item.value}</p>
+                </motion.div>
+              ))}
             </div>
           </motion.div>
 
@@ -212,13 +209,27 @@ export default function Contact() {
               </div>
             </div>
 
-            <button
+            <motion.button
               type="submit"
               disabled={status === "loading"}
-              className="mt-8 w-full rounded-full bg-neon-cyan px-6 py-4 text-sm font-semibold text-black transition-all duration-300 hover:bg-white/90 disabled:cursor-not-allowed disabled:opacity-60"
+              whileHover={{ scale: 1.01 }}
+              whileTap={{ scale: 0.98 }}
+              className="group relative mt-8 w-full overflow-hidden rounded-full bg-neon-cyan px-6 py-4 text-sm font-semibold text-black transition-all duration-300 hover:bg-white/90 disabled:cursor-not-allowed disabled:opacity-60"
             >
-              {status === "loading" ? "Sending..." : "Send Message"}
-            </button>
+              <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/50 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span
+                  key={status}
+                  initial={{ y: 12, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  exit={{ y: -12, opacity: 0 }}
+                  transition={{ duration: 0.2 }}
+                  className="relative inline-block"
+                >
+                  {status === "loading" ? "Sending..." : "Send Message"}
+                </motion.span>
+              </AnimatePresence>
+            </motion.button>
           </motion.form>
         </div>
         <ToastContainer position="bottom-right" autoClose={4000} hideProgressBar closeOnClick pauseOnHover draggable pauseOnFocusLoss />

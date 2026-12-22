@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import Preloader from "@/components/animations/Preloader";
+import ScrollProgress from "@/components/animations/ScrollProgress";
+import CursorGlow from "@/components/animations/CursorGlow";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -50,6 +53,9 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} h-full antialiased dark`}>
       <body className="min-h-full flex flex-col font-sans text-foreground">
+        <Preloader />
+        <ScrollProgress />
+        <CursorGlow />
         {children}
       </body>
     </html>

@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { ArrowRight, Code, Bot, GitBranch, Layers, Sparkles } from "lucide-react";
+import TiltCard from "./animations/TiltCard";
 
 const serviceHighlights = [
   { icon: Code, title: "Full-Stack Development", desc: "MVP builds, feature sprints, code audits", color: "neon-cyan" },
@@ -10,6 +11,13 @@ const serviceHighlights = [
   { icon: GitBranch, title: "GitHub & DevOps", desc: "CI/CD, repo architecture, open source maintenance", color: "neon-green" },
   { icon: Layers, title: "3D & Interactive Web", desc: "Product configurators, scroll animations, data viz", color: "neon-orange" },
 ];
+
+const accent: Record<string, { icon: string; shadow: string }> = {
+  "neon-cyan": { icon: "text-neon-cyan", shadow: "shadow-neon-cyan/20" },
+  "neon-purple": { icon: "text-neon-purple", shadow: "shadow-neon-purple/20" },
+  "neon-green": { icon: "text-green-400", shadow: "shadow-green-400/20" },
+  "neon-orange": { icon: "text-orange-400", shadow: "shadow-orange-400/20" },
+};
 
 export default function ServicesPreview() {
   return (
@@ -52,14 +60,18 @@ export default function ServicesPreview() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="group relative p-6 bg-[#111111]/80 backdrop-blur-sm border border-white/5 rounded-2xl transition-all duration-500 hover:border-transparent hover:shadow-[0_0_20px_rgba(168,85,247,0.2)]"
+              className="h-full"
             >
-              <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-              <div className={`p-3 rounded-xl bg-card-bg shadow-inner shadow-${service.color}/20 mb-4`}>
-                <service.icon className={`w-6 h-6 text-${service.color}`} aria-hidden="true" />
-              </div>
-              <h3 className="font-bold text-lg mb-2 text-foreground">{service.title}</h3>
-              <p className="text-text-secondary text-sm leading-relaxed">{service.desc}</p>
+              <TiltCard className="h-full">
+                <div className="group relative h-full p-6 bg-[#111111]/80 backdrop-blur-sm border border-white/5 rounded-2xl transition-all duration-500 hover:border-transparent hover:shadow-[0_0_20px_rgba(168,85,247,0.2)]">
+                  <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none rounded-2xl" />
+                  <div className={`p-3 rounded-xl bg-card-bg shadow-inner ${accent[service.color].shadow} mb-4 w-fit transition-transform duration-300 group-hover:rotate-6 group-hover:scale-110`}>
+                    <service.icon className={`w-6 h-6 ${accent[service.color].icon}`} aria-hidden="true" />
+                  </div>
+                  <h3 className="font-bold text-lg mb-2 text-foreground">{service.title}</h3>
+                  <p className="text-text-secondary text-sm leading-relaxed">{service.desc}</p>
+                </div>
+              </TiltCard>
             </motion.div>
           ))}
         </div>
@@ -68,8 +80,9 @@ export default function ServicesPreview() {
         <div className="text-center">
           <Link
             href="/services"
-            className="inline-flex items-center gap-3 px-10 py-5 rounded-xl bg-gradient-to-r from-purple-600 to-cyan-600 text-white font-bold text-lg hover:from-purple-700 hover:to-cyan-700 hover:shadow-[0_0_30px_rgba(168,85,247,0.4)] transition-all duration-300 group"
+            className="group relative inline-flex items-center gap-3 overflow-hidden rounded-xl bg-gradient-to-r from-purple-600 to-cyan-600 px-10 py-5 text-lg font-bold text-white transition-all duration-300 hover:from-purple-700 hover:to-cyan-700 hover:shadow-[0_0_30px_rgba(168,85,247,0.4)]"
           >
+            <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
             <span className="relative z-10">View All Services & Pricing</span>
             <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
           </Link>

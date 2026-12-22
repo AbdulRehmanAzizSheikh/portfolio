@@ -3,7 +3,6 @@
 import { useRef, useEffect, useMemo } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
-
 // Shared pointer state — window mousemove se update hota hai taake
 // page ke kisi bhi hisse par cursor hile poora scene react kare
 const pointer = { x: 0, y: 0, targetX: 0, targetY: 0 };
@@ -20,9 +19,10 @@ function PointerLerp() {
 // Camera parallax — poora 3D scene cursor ke sath hilta hai
 function CameraRig() {
   const { camera } = useThree();
+  const target = useRef(new THREE.Vector3(0, 0, 9));
   useFrame(() => {
-    camera.position.x += (pointer.x * 1.5 - camera.position.x) * 0.05;
-    camera.position.y += (pointer.y * 1.0 - camera.position.y) * 0.05;
+    target.current.set(pointer.x * 1.5, pointer.y * 1.0, camera.position.z);
+    camera.position.lerp(target.current, 0.05);
     camera.lookAt(0, 0, 0);
   });
   return null;
@@ -42,11 +42,17 @@ function ParticleField({ count, color, size, opacity, radius }: ParticleFieldPro
   const pointsRef = useRef<THREE.Points | null>(null);
 
   const { positions, base } = useMemo(() => {
+    // Deterministic PRNG so the particle layout stays stable across renders
+    let seed = (count * 9301 + radius * 49297) % 233280;
+    const rand = () => {
+      seed = (seed * 9301 + 49297) % 233280;
+      return seed / 233280;
+    };
     const pos = new Float32Array(count * 3);
     for (let i = 0; i < count; i++) {
-      pos[i * 3] = (Math.random() - 0.5) * radius;
-      pos[i * 3 + 1] = (Math.random() - 0.5) * radius * 0.7;
-      pos[i * 3 + 2] = (Math.random() - 0.5) * radius;
+      pos[i * 3] = (rand() - 0.5) * radius;
+      pos[i * 3 + 1] = (rand() - 0.5) * radius * 0.7;
+      pos[i * 3 + 2] = (rand() - 0.5) * radius;
     }
     return { positions: pos, base: pos.slice() };
   }, [count, radius]);

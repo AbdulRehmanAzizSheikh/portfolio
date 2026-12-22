@@ -1,8 +1,12 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { AnimatePresence, motion, Variants } from "framer-motion";
 import { CodeXml, Briefcase, Mail, ChevronRight } from "lucide-react";
 import { useEffect, useState } from "react";
+import FloatingCode from "./animations/FloatingCode";
+import Marquee from "./animations/Marquee";
+import RevealText from "./animations/RevealText";
+import CircularText from "./animations/CircularText";
 
 const roles = [
   "Web Developer",
@@ -15,89 +19,136 @@ const roles = [
   "MongoDB Developer",
 ];
 
+const roleVariants: Variants = {
+  enter: (direction: number) => ({
+    x: direction === 0 ? 300 : -300,
+    y: direction === 0 ? 100 : -100,
+    rotate: direction === 0 ? -30 : 30,
+    opacity: 0,
+    scale: 0.5,
+    filter: "blur(10px)",
+  }),
+  center: {
+    x: 0,
+    y: 0,
+    rotate: 0,
+    opacity: 1,
+    scale: 1,
+    filter: "blur(0px)",
+    transition: { type: "spring", stiffness: 120, damping: 18 },
+  },
+  exit: (direction: number) => ({
+    x: direction === 0 ? -300 : 300,
+    y: direction === 0 ? -100 : 100,
+    rotate: direction === 0 ? 30 : -30,
+    opacity: 0,
+    scale: 0.5,
+    filter: "blur(10px)",
+    transition: { duration: 0.8, ease: "easeIn" },
+  }),
+};
+
+const marqueeItems = [
+  "Full Stack Developer",
+  "MERN Stack",
+  "Next.js",
+  "React",
+  "Node.js",
+  "MongoDB",
+  "Express.js",
+  "TypeScript",
+  "Tailwind CSS",
+  "Three.js",
+];
+
 export default function Hero() {
-  const [text, setText] = useState("");
-  const [isDeleting, setIsDeleting] = useState(false);
-  const [loopNum, setLoopNum] = useState(0);
-  const [typingSpeed, setTypingSpeed] = useState(150);
+  const [roleIndex, setRoleIndex] = useState(0);
+  const direction = roleIndex % 2;
 
   useEffect(() => {
-    const handleTyping = () => {
-      const i = loopNum % roles.length;
-      const fullText = roles[i];
-
-      setText(
-        isDeleting
-          ? fullText.substring(0, text.length - 1)
-          : fullText.substring(0, text.length + 1),
-      );
-
-      setTypingSpeed(isDeleting ? 50 : 150);
-
-      if (!isDeleting && text === fullText) {
-        setTimeout(() => setIsDeleting(true), 1500);
-      } else if (isDeleting && text === "") {
-        setIsDeleting(false);
-        setLoopNum(loopNum + 1);
-      }
-    };
-
-    const ticker = setTimeout(() => {
-      handleTyping();
-    }, typingSpeed);
-
-    return () => clearTimeout(ticker);
-  }, [text, isDeleting, loopNum, typingSpeed]);
+    const interval = setInterval(
+      () => setRoleIndex((i) => (i + 1) % roles.length),
+      3200,
+    );
+    return () => clearInterval(interval);
+  }, []);
 
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden"
+      className="relative flex min-h-screen items-center justify-center overflow-hidden pt-20"
     >
-      {/* Background Particles/Grid Effect */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
+      {/* Animated background grid */}
+      <div className="absolute inset-0 animate-grid-pan bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
 
       {/* Dark Gradient Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background hidden md:block"></div>
-      <div className="absolute inset-0 flex justify-center items-center">
-        <div className="w-[40vw] h-[40vw] bg-neon-cyan/5 rounded-full blur-[100px]"></div>
-        <div className="w-[30vw] h-[30vw] bg-neon-purple/5 rounded-full blur-[100px] -ml-[10vw]"></div>
+      <div className="absolute inset-0 hidden bg-gradient-to-t from-background via-transparent to-background md:block"></div>
+      <div className="absolute inset-0 flex items-center justify-center">
+        <div className="h-[40vw] w-[40vw] rounded-full bg-neon-cyan/5 blur-[100px]"></div>
+        <div className="-ml-[10vw] h-[30vw] w-[30vw] rounded-full bg-neon-purple/5 blur-[100px]"></div>
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center text-center">
+      <FloatingCode />
+
+      {/* Rotating availability badge */}
+      <div className="absolute right-6 top-28 hidden h-28 w-28 items-center justify-center text-neon-cyan/70 md:flex lg:right-12">
+        <CircularText
+          className="absolute inset-0"
+          text="AVAILABLE FOR FREELANCE • OPEN TO WORK • "
+        />
+        <span className="h-2 w-2 rounded-full bg-neon-cyan shadow-[0_0_10px_#00ffff]" />
+      </div>
+
+      <div className="relative z-10 mx-auto flex max-w-7xl flex-col items-center px-4 pb-20 pt-6 text-center sm:px-6 lg:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
         >
-          <span className="text-neon-cyan font-mono mb-4 block">
+          <span className="mb-4 flex items-center justify-center gap-2 font-mono text-neon-cyan">
+            <span className="inline-block h-2 w-2 animate-pulse rounded-full bg-neon-cyan" />
             Hi, my name is
           </span>
         </motion.div>
 
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-black mb-6 tracking-tight text-foreground"
-        >
-          <span className="neon-text-cyan hover:text-white transition-colors duration-300">
-            Abdul Rehman
-          </span>
-        </motion.h1>
+        <RevealText
+          as="h1"
+          trigger="mount"
+          text="Abdul Rehman"
+          className="mb-6 text-4xl font-black tracking-tight text-foreground sm:text-5xl md:text-7xl lg:text-8xl"
+          wordClassName="neon-text-cyan transition-colors duration-300 hover:text-white"
+        />
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.2 }}
-          className="min-h-[4rem] md:h-20 mb-8 flex items-center justify-center"
+          className="mb-8 flex min-h-[4rem] items-center justify-center md:h-20"
         >
-          <h2 className="text-xl sm:text-2xl md:text-4xl font-bold text-text-secondary">
-            I am a{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-neon-cyan to-neon-purple">
-              {text}
+          <h2 className="flex flex-wrap items-center justify-center gap-x-3 text-xl font-bold text-text-secondary sm:text-2xl md:text-4xl">
+            <span>I am a</span>
+            <span className="relative inline-grid h-[1.7em] items-center overflow-hidden">
+              {/* Invisible sizer keeps the widest role's width so the line never jumps */}
+              <span
+                aria-hidden="true"
+                className="invisible col-start-1 row-start-1 whitespace-nowrap"
+              >
+                Full Stack Developer
+              </span>
+              <AnimatePresence mode="wait" custom={direction} initial={false}>
+                <motion.span
+                  key={roles[roleIndex]}
+                  custom={direction}
+                  variants={roleVariants}
+                  initial="enter"
+                  animate="center"
+                  exit="exit"
+                  className="col-start-1 row-start-1 inline-block whitespace-nowrap bg-gradient-to-r from-neon-cyan to-neon-purple bg-clip-text text-transparent"
+                >
+                  {roles[roleIndex]}
+                </motion.span>
+              </AnimatePresence>
             </span>
-            <span className="animate-ping border-r-2 border-neon-cyan inline-block h-6 md:h-8 ml-1 align-middle"></span>
           </h2>
         </motion.div>
 
@@ -105,7 +156,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.3 }}
-          className="max-w-2xl text-text-secondary text-base sm:text-lg mb-10 px-4"
+          className="mb-10 max-w-2xl px-4 text-base text-text-secondary sm:text-lg"
         >
           I build modern web applications. Currently focused on expanding my
           skills as a MERN Stack Developer. Exploring clean code, modern
@@ -116,21 +167,26 @@ export default function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.4 }}
-          className="flex flex-col sm:flex-row gap-4 mb-12"
+          className="mb-12 flex flex-col gap-4 sm:flex-row"
         >
-          <a
+          <motion.a
+            whileHover={{ y: -2 }}
+            whileTap={{ scale: 0.98 }}
             href="#projects"
-            className="group px-8 py-3 rounded-md bg-transparent border border-neon-cyan text-neon-cyan font-medium flex items-center justify-center neon-glow-cyan-hover transition-all duration-300"
+            className="group flex items-center justify-center rounded-md border border-neon-cyan bg-transparent px-8 py-3 font-medium text-neon-cyan transition-all duration-300 neon-glow-cyan-hover"
           >
             View Projects
-            <ChevronRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-          </a>
-          <a
+            <ChevronRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+          </motion.a>
+          <motion.a
+            whileHover={{ y: -2 }}
+            whileTap={{ scale: 0.98 }}
             href="#contact"
-            className="group px-8 py-3 rounded-md bg-neon-cyan text-black font-medium flex items-center justify-center neon-glow-cyan-hover transition-all duration-300"
+            className="group relative flex items-center justify-center overflow-hidden rounded-md bg-neon-cyan px-8 py-3 font-medium text-black transition-all duration-300 hover:shadow-[0_0_25px_rgba(0,255,255,0.45)]"
           >
-            Contact Me
-          </a>
+            <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
+            <span className="relative">Contact Me</span>
+          </motion.a>
         </motion.div>
 
         <motion.div
@@ -139,29 +195,69 @@ export default function Hero() {
           transition={{ duration: 1, delay: 0.8 }}
           className="flex space-x-6"
         >
-          <a
+          <motion.a
+            whileHover={{ y: -3, scale: 1.1 }}
+            whileTap={{ scale: 0.95 }}
             href="https://github.com/AbdulRehmanAzizSheikh"
             target="_blank"
             rel="noreferrer"
-            className="text-text-secondary hover:text-neon-cyan transition-colors duration-300 hover:scale-110 transform"
+            className="text-text-secondary transition-colors duration-300 hover:text-neon-cyan"
           >
             <CodeXml className="h-6 w-6" />
-          </a>
-          <a
+          </motion.a>
+          <motion.a
+            whileHover={{ y: -3, scale: 1.1 }}
+            whileTap={{ scale: 0.95 }}
             href="https://linkedin.com/in/abdulrehmanazizsheikh"
             target="_blank"
             rel="noreferrer"
-            className="text-text-secondary hover:text-neon-cyan transition-colors duration-300 hover:scale-110 transform"
+            className="text-text-secondary transition-colors duration-300 hover:text-neon-cyan"
           >
             <Briefcase className="h-6 w-6" />
-          </a>
-          <a
+          </motion.a>
+          <motion.a
+            whileHover={{ y: -3, scale: 1.1 }}
+            whileTap={{ scale: 0.95 }}
             href="mailto:coderabdulrehman@gmail.com"
-            className="text-text-secondary hover:text-neon-cyan transition-colors duration-300 hover:scale-110 transform"
+            className="text-text-secondary transition-colors duration-300 hover:text-neon-cyan"
           >
             <Mail className="h-6 w-6" />
-          </a>
+          </motion.a>
         </motion.div>
+
+        {/* Scroll indicator */}
+        <motion.a
+          href="#about"
+          aria-label="Scroll to about section"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1.1, duration: 0.8 }}
+          className="mt-6 flex flex-col items-center gap-2 font-mono text-[10px] uppercase tracking-[0.4em] text-text-secondary transition-colors hover:text-neon-cyan"
+        >
+          [ scroll ]
+          <motion.span
+            animate={{ y: [0, 6, 0] }}
+            transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+            className="flex h-8 w-5 items-start justify-center rounded-full border border-white/20 p-1"
+          >
+            <span className="h-1.5 w-1 rounded-full bg-neon-cyan" />
+          </motion.span>
+        </motion.a>
+      </div>
+
+      {/* Bottom marquee strip */}
+      <div className="absolute inset-x-0 bottom-0 z-10 border-y border-white/5 bg-black/30 py-3 backdrop-blur-sm">
+        <Marquee
+          duration={32}
+          className="font-mono text-xs uppercase tracking-[0.35em] text-text-secondary"
+        >
+          {marqueeItems.map((item) => (
+            <span key={item} className="mx-5 flex items-center gap-5">
+              <span className="text-neon-cyan/70">◆</span>
+              {item}
+            </span>
+          ))}
+        </Marquee>
       </div>
     </section>
   );

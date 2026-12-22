@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { MonitorPlay, Server, Database, Wrench } from "lucide-react";
+import Marquee from "./animations/Marquee";
 
 export default function Skills() {
   const skillCategories = [
@@ -40,6 +41,8 @@ export default function Skills() {
       },
     },
   };
+
+  const allSkills = skillCategories.flatMap((category) => category.skills);
 
   const itemVariants = {
     hidden: { opacity: 0, y: 20 },
@@ -90,21 +93,48 @@ export default function Skills() {
                 </h3>
               </div>
 
-              <div className="flex flex-wrap gap-3">
+              <motion.div
+                variants={{ hidden: {}, show: { transition: { staggerChildren: 0.04 } } }}
+                className="flex flex-wrap gap-3"
+              >
                 {category.skills.map((skill, sIdx) => (
-                  <span
+                  <motion.span
                     key={sIdx}
+                    variants={{
+                      hidden: { opacity: 0, y: 8, scale: 0.95 },
+                      show: {
+                        opacity: 1,
+                        y: 0,
+                        scale: 1,
+                        transition: { duration: 0.3 },
+                      },
+                    }}
+                    whileHover={{ y: -2, scale: 1.05 }}
                     className={`px-3 py-1.5 text-sm font-medium rounded-md bg-card-bg text-text-secondary border ${
                       category.color === "cyan" ? "border-neon-cyan/20" : "border-neon-purple/20"
                     }`}
                   >
                     {skill}
-                  </span>
+                  </motion.span>
                 ))}
-              </div>
+              </motion.div>
             </motion.div>
           ))}
         </motion.div>
+
+        <div className="mt-16">
+          <Marquee
+            duration={36}
+            className="border-y border-white/5 py-4 font-mono text-sm uppercase tracking-[0.3em] text-text-secondary/70"
+          >
+            {allSkills.map((skill, i) => (
+              <span key={`${skill}-${i}`} className="mx-6 flex items-center gap-3">
+                <span className="h-1 w-1 rounded-full bg-neon-cyan/60" />
+                {skill}
+              </span>
+            ))}
+          </Marquee>
+        </div>
       </div>
     </section>
   );

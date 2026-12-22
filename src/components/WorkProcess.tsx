@@ -47,8 +47,12 @@ export default function WorkProcess() {
 
         <div className="relative px-2 sm:px-0">
           {/* Center timeline line */}
-          <div
-            className="hidden min-[951px]:block absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-[2px] bg-gradient-to-b from-neon-purple via-neon-cyan to-neon-purple opacity-30 shadow-[0_0_10px_rgba(0,255,255,0.1)]"
+          <motion.div
+            initial={{ scaleY: 0 }}
+            whileInView={{ scaleY: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1.4, ease: "easeOut" }}
+            className="hidden min-[951px]:block absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-[2px] origin-top bg-gradient-to-b from-neon-purple via-neon-cyan to-neon-purple opacity-30 shadow-[0_0_10px_rgba(0,255,255,0.1)]"
             style={{
               maskImage:
                 "linear-gradient(to bottom, transparent, black 110px, black calc(100% - 110px), transparent)",
@@ -74,17 +78,23 @@ export default function WorkProcess() {
                   }`}
                 >
                   {/* Timeline dot */}
-                  <div className="hidden min-[951px]:block absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 z-20">
+                  <motion.div
+                    initial={{ scale: 0, opacity: 0 }}
+                    whileInView={{ scale: 1, opacity: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ type: "spring", stiffness: 300, damping: 20, delay: index * 0.12 }}
+                    className="hidden min-[951px]:block absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 z-20"
+                  >
                     <div className="w-3.5 h-3.5 rounded-full border-2 bg-background relative border-neon-purple shadow-[0_0_12px_#A855F7]">
                       <div className="absolute inset-0.5 rounded-full animate-pulse bg-neon-purple" />
                     </div>
-                  </div>
+                  </motion.div>
                   <div
                     className={`w-full min-[951px]:w-[45%] ${
                       isLeft ? "min-[951px]:pr-12" : "min-[951px]:pl-12"
                     }`}
                   >
-                    <div className="glassmorphism p-6 sm:p-8 rounded-2xl relative group hover:border-transparent transition-all duration-500 hover:shadow-[0_0_30px_rgba(168,85,247,0.15)] overflow-hidden">
+                    <div className="glassmorphism p-6 sm:p-8 rounded-2xl relative group hover:border-transparent transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_0_30px_rgba(168,85,247,0.15)] overflow-hidden">
                       <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                       <div className={`flex flex-wrap justify-between items-start gap-4 mb-5 ${isLeft ? "" : "min-[951px]:flex-row-reverse"}`}>
                         <div className={`flex items-center space-x-3 ${isLeft ? "" : "min-[951px]:flex-row-reverse min-[951px]:space-x-reverse"}`}>

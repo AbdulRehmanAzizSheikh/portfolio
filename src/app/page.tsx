@@ -8,6 +8,7 @@ import Education from "@/components/Education";
 import WorkProcess from "@/components/WorkProcess";
 import Contact from "@/components/Contact";
 import ServicesBackground3D from "@/components/ServicesBackground3D";
+import Marquee from "@/components/animations/Marquee";
 
 export default function Home() {
   return (
@@ -27,8 +28,21 @@ export default function Home() {
       <WorkProcess />
       <Contact />
 
+      {/* Footer marquee */}
+      <Marquee duration={34} className="mt-20 border-y border-white/5 py-6">
+        {["Abdul Rehman", "Full Stack Developer", "MERN Stack", "Next.js", "React", "Node.js"].map((item, i) => (
+          <span
+            key={item}
+            className="mx-6 flex items-center gap-6 text-4xl font-black uppercase tracking-tight md:text-6xl"
+          >
+            <span className={i % 2 === 0 ? "neon-text-cyan" : "text-stroke"}>{item}</span>
+            <span className="text-2xl text-neon-purple/50">✦</span>
+          </span>
+        ))}
+      </Marquee>
+
       {/* Footer */}
-      <footer className="py-8 text-center border-t border-white/5 mt-20 relative z-10">
+      <footer className="py-8 text-center border-t border-white/5 relative z-10">
         <p className="text-text-secondary text-sm">
           Built with Next.js, Tailwind CSS & Framer Motion.
           <br />

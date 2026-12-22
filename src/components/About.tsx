@@ -41,12 +41,19 @@ export default function About() {
             <div className="glassmorphism p-6 sm:p-8 rounded-2xl relative overflow-hidden group">
               <div className="absolute inset-0 border-2 border-transparent group-hover:border-neon-purple transition-colors duration-500 rounded-2xl z-0"></div>
               <div className="relative z-10 flex flex-col space-y-6 h-full">
-                <div className="w-32 h-32 mx-auto bg-gradient-to-tr from-neon-purple to-neon-cyan rounded-full p-1 shadow-[0_0_20px_#A855F7]">
-                  <img
-                    src="https://lh3.googleusercontent.com/a/ACg8ocKl3xgY_YRY2iVCxoDhmM-jL5lLiS2po3QRLnzTnNwQTzoE8cZqijcyzw4lB2QpwXXCOePDyPHmskBSc8Z-1Tv7OOIuqHg=s288-c-no"
-                    className="w-100 text-foreground rounded-full"
-                    alt="Profile"
-                  />
+                <div className="relative mx-auto h-32 w-32">
+                  <div className="absolute -inset-3 animate-pulse rounded-full bg-gradient-to-tr from-neon-purple/30 to-neon-cyan/30 blur-xl" />
+                  <div className="absolute -inset-1.5 animate-spin-slow rounded-full border border-dashed border-neon-purple/50" />
+                  <div className="relative h-full w-full rounded-full bg-gradient-to-tr from-neon-purple to-neon-cyan p-1 shadow-[0_0_20px_#A855F7]">
+                    <img
+                      src="https://lh3.googleusercontent.com/a/ACg8ocKl3xgY_YRY2iVCxoDhmM-jL5lLiS2po3QRLnzTnNwQTzoE8cZqijcyzw4lB2QpwXXCOePDyPHmskBSc8Z-1Tv7OOIuqHg=s288-c-no"
+                      className="h-full w-full rounded-full object-cover text-foreground"
+                      alt="Profile"
+                    />
+                  </div>
+                  <span className="absolute -bottom-1 -right-1 rounded-full border border-neon-cyan/40 bg-[#0a0a0a]/90 px-2 py-0.5 font-mono text-[9px] uppercase tracking-widest text-neon-cyan">
+                    open
+                  </span>
                 </div>
                 <div className="space-y-4">
                   <div className="flex items-center space-x-3 text-text-secondary">
@@ -118,17 +125,32 @@ export default function About() {
                 <h3 className="text-xl font-semibold mb-4 text-foreground">
                   Soft Skills
                 </h3>
-                <div className="flex flex-wrap gap-3">
+                <motion.div
+                  variants={{ hidden: {}, show: { transition: { staggerChildren: 0.06 } } }}
+                  initial="hidden"
+                  whileInView="show"
+                  viewport={{ once: true }}
+                  className="flex flex-wrap gap-3"
+                >
                   {softSkills.map((skill, index) => (
                     <motion.span
                       key={index}
-                      whileHover={{ scale: 1.05 }}
+                      variants={{
+                        hidden: { opacity: 0, y: 12, scale: 0.9 },
+                        show: {
+                          opacity: 1,
+                          y: 0,
+                          scale: 1,
+                          transition: { duration: 0.35 },
+                        },
+                      }}
+                      whileHover={{ scale: 1.06, y: -2 }}
                       className="px-4 py-2 rounded-full border border-neon-purple/50 bg-neon-purple/5 text-sm font-medium text-text-secondary hover:text-foreground hover:border-neon-purple hover:shadow-[0_0_10px_#A855F7] transition-all duration-300 cursor-default"
                     >
                       {skill}
                     </motion.span>
                   ))}
-                </div>
+                </motion.div>
               </div>
             </div>
           </motion.div>
