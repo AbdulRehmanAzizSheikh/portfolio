@@ -78,6 +78,12 @@ export default function Hero() {
       id="home"
       className="relative flex min-h-screen items-center justify-center overflow-hidden pt-20"
     >
+      {/* Slow ambient color drift, inspired by the reference site's soft glow */}
+      <div aria-hidden="true" className="hero-drift">
+        <i />
+        <i />
+      </div>
+
       {/* Animated background grid */}
       <div className="absolute inset-0 animate-grid-pan bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
 
@@ -120,7 +126,7 @@ export default function Hero() {
           </span>
         </motion.div>
 
-        <AnimatedName className="mb-6 text-4xl font-black tracking-tight text-foreground neon-text-cyan sm:text-5xl md:text-7xl lg:text-8xl" />
+        <AnimatedName className="editorial-rise mb-6 text-4xl font-black tracking-tight text-foreground neon-text-cyan sm:text-5xl md:text-7xl lg:text-8xl" />
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}

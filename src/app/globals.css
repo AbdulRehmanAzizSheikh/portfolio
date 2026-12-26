@@ -80,6 +80,48 @@
     -webkit-text-stroke: 1px rgba(255, 255, 255, 0.22);
     color: transparent;
   }
+
+  /* Cinematic reference-inspired texture and heading reveal */
+  .film-grain {
+    position: fixed;
+    z-index: 40;
+    inset: -50%;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E");
+    animation: film-grain 0.8s steps(2, end) infinite;
+  }
+  .hero-drift {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .hero-drift i {
+    position: absolute;
+    width: 76vmax;
+    height: 76vmax;
+    margin: -38vmax;
+    border-radius: 50%;
+    filter: blur(1px);
+    opacity: 0.6;
+  }
+  .hero-drift i:first-child {
+    top: 88%;
+    left: 12%;
+    background: radial-gradient(closest-side, rgba(0, 255, 255, 0.11), rgba(0, 255, 255, 0));
+    animation: drift-cyan 34s ease-in-out infinite alternate;
+  }
+  .hero-drift i:last-child {
+    top: 16%;
+    left: 92%;
+    background: radial-gradient(closest-side, rgba(168, 85, 247, 0.12), rgba(168, 85, 247, 0));
+    animation: drift-purple 41s ease-in-out infinite alternate;
+  }
+  .editorial-rise {
+    animation: editorial-rise 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both;
+  }
 }
 
 @keyframes marquee {
@@ -125,12 +167,43 @@
   }
 }
 
+@keyframes film-grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-3%, 2%); }
+  40% { transform: translate(2%, -3%); }
+  60% { transform: translate(-2%, -2%); }
+  80% { transform: translate(3%, 2%); }
+  100% { transform: translate(-1%, 3%); }
+}
+
+@keyframes drift-cyan {
+  to { transform: translate(36vw, -30vh); }
+}
+
+@keyframes drift-purple {
+  to { transform: translate(-38vw, 35vh); }
+}
+
+@keyframes editorial-rise {
+  0% {
+    clip-path: inset(-30% -10% 100%);
+    translate: 0 42%;
+  }
+  100% {
+    clip-path: inset(-30% -10% -40%);
+    translate: 0 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,
   .animate-marquee-reverse,
   .animate-spin-slow,
   .animate-blink,
-  .animate-grid-pan {
+  .animate-grid-pan,
+  .film-grain,
+  .hero-drift i,
+  .editorial-rise {
     animation: none;
   }
 }

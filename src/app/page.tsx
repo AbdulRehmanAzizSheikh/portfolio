@@ -9,6 +9,7 @@ import WorkProcess from "@/components/WorkProcess";
 import Contact from "@/components/Contact";
 import ServicesBackground3D from "@/components/ServicesBackground3D";
 import Marquee from "@/components/animations/Marquee";
+import CodeTrafficScene from "@/components/animations/CodeTrafficScene";
 
 export default function Home() {
   return (
@@ -18,6 +19,8 @@ export default function Home() {
     >
       {/* 3D cursor-tracking background — poore homepage par */}
       <ServicesBackground3D />
+      {/* Reference-inspired film grain over the site */}
+      <div aria-hidden="true" className="film-grain" />
       <Navbar />
       <Hero key="hero-v1" />
       <About />
@@ -27,6 +30,7 @@ export default function Home() {
       <Education />
       <WorkProcess />
       <Contact />
+      <CodeTrafficScene />
 
       {/* Footer marquee */}
       <Marquee duration={34} className="mt-20 border-y border-white/5 py-6">
