@@ -46,7 +46,7 @@ export default function About() {
                   <div className="absolute -inset-1.5 animate-spin-slow rounded-full border border-dashed border-neon-purple/50" />
                   <div className="relative h-full w-full rounded-full bg-gradient-to-tr from-neon-purple to-neon-cyan p-1 shadow-[0_0_20px_#A855F7]">
                     <img
-                      src="https://lh3.googleusercontent.com/a/ACg8ocKl3xgY_YRY2iVCxoDhmM-jL5lLiS2po3QRLnzTnNwQTzoE8cZqijcyzw4lB2QpwXXCOePDyPHmskBSc8Z-1Tv7OOIuqHg=s288-c-no"
+                      src="/profile.jpg"
                       className="h-full w-full rounded-full object-cover text-foreground"
                       alt="Profile"
                     />
